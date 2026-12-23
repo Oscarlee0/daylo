@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -13,6 +13,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { signup, type SignupSource } from "@/content/site";
+import { submitSignup } from "@/lib/signup";
 
 type Props = { source: SignupSource | null; onClose: () => void };
 type Status = "idle" | "sending" | "success" | "error";
@@ -22,6 +23,7 @@ export function SignupDialog({ source, onClose }: Props) {
   const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState<string | null>(null);
+  const honeypotRef = useRef<HTMLInputElement>(null);
 
   function reset() {
     setStatus("idle");
@@ -44,7 +46,17 @@ export function SignupDialog({ source, onClose }: Props) {
     setStatus("sending");
     setMessage(null);
     try {
-      // Convex mutation lands in phase 4; until then, succeed locally.
+      const result = await submitSignup({
+        email: email.trim(),
+        source: source ?? "final",
+        consent,
+        website: honeypotRef.current?.value ?? "",
+      });
+      if (result === "not-configured") {
+        setStatus("error");
+        setMessage(signup.error);
+        return;
+      }
       setStatus("success");
     } catch {
       setStatus("error");
@@ -108,7 +120,7 @@ export function SignupDialog({ source, onClose }: Props) {
             {/* Honeypot: humans never see or fill this. */}
             <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
               <label htmlFor="signup-website">Website</label>
-              <input id="signup-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+              <input ref={honeypotRef} id="signup-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
             </div>
 
             <div id="signup-error" role="alert" aria-live="polite" className="empty:hidden">

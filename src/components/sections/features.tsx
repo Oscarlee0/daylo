@@ -1,0 +1,32 @@
+import { features } from "@/content/site";
+
+const tones = {
+  ink: "bg-ink text-white [&_p]:text-white/70",
+  mint: "bg-mint text-ink [&_p]:text-subtle",
+  cream: "bg-cream text-cream-text [&_p]:text-cream-text/80",
+  bordered: "border border-border bg-background text-ink [&_p]:text-subtle",
+} as const;
+
+export function Features() {
+  return (
+    <section id="features" className="section-y">
+      <div className="container-page max-w-[1160px]">
+        <h2 className="text-h2 max-w-[620px] text-ink">{features.heading}</h2>
+        <div className="mt-12 grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-4">
+          {features.cards.map((card) => (
+            <article
+              key={card.title}
+              className={`flex flex-col gap-3 rounded-[20px] p-7 ${tones[card.tone]}`}
+            >
+              <h3 className="text-h3">{card.title}</h3>
+              <p className="text-[15px] leading-relaxed">{card.body}</p>
+              {"note" in card && card.note ? (
+                <p className="mt-auto pt-3 text-[12px] opacity-70">{card.note}</p>
+              ) : null}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

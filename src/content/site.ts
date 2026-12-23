@@ -1,0 +1,154 @@
+/**
+ * All page copy. Sections never hardcode text — they import from here.
+ * Bracketed strings are placeholders from the build spec and must be replaced
+ * before launch (see the checklist in daylo-build-spec.md §12).
+ */
+
+export const site = {
+  name: "Daylo",
+  url: "https://yourdomain.com",
+} as const;
+
+export const nav = [
+  { label: "Features", href: "#features" },
+  { label: "How it works", href: "#how" },
+  { label: "Pricing", href: "#pricing" },
+  { label: "Questions", href: "#faq" },
+] as const;
+
+export const header = {
+  cta: "Try Daylo",
+} as const;
+
+export const hero = {
+  heading: "Know exactly what your team should do",
+  headingAccent: "today",
+  body: "Daylo turns every project, deadline and request into one clear daily plan, so nothing slips and nobody has to chase updates.",
+  primaryCta: "Plan my first day free",
+  secondaryCta: "See how it works",
+  secondaryHref: "#how",
+} as const;
+
+export const preview = {
+  sidebar: ["Today", "This week", "Projects", "Team", "Inbox"] as const,
+  activeSidebar: "Today",
+  title: "Today's plan",
+  progressLabel: "1 of 4 done",
+  progressPercent: 25,
+  tasks: [
+    { label: "Send the homepage draft", state: "done" as const },
+    { label: "Review checkout page copy", state: "active" as const, meta: "Due 2 pm" },
+    { label: "Reply to supplier about stock", state: "pending" as const, meta: "4 pm" },
+    { label: "Prepare Friday's team update", state: "pending" as const, meta: "Tomorrow" },
+  ],
+};
+
+export const features = {
+  heading: "Less managing the list. More finishing it.",
+  cards: [
+    {
+      title: "A plan that builds itself",
+      body: "Daylo orders tasks by deadline and priority. You adjust it in a drag.",
+      tone: "ink" as const,
+    },
+    {
+      title: "See who is stuck",
+      body: "Blocked work is flagged early, with the person who can unblock it.",
+      tone: "mint" as const,
+    },
+    {
+      title: "Updates without meetings",
+      body: "A short summary of done, due and delayed arrives each evening.",
+      tone: "cream" as const,
+    },
+    {
+      title: "Works with your tools",
+      body: "Bring in tasks from email, chat and calendar.",
+      note: "[LIST YOUR REAL INTEGRATIONS]",
+      tone: "bordered" as const,
+    },
+  ],
+};
+
+export const howItWorks = {
+  heading: "Set up in three steps",
+  steps: [
+    { title: "Add your work", body: "Type it, paste a list or import it." },
+    { title: "Invite your team", body: "Give every task one clear owner." },
+    { title: "Open Today", body: "Everyone sees what to do next." },
+  ],
+  cta: "Set up my workspace",
+} as const;
+
+export const pricing = {
+  heading: "Start small, grow when you need to",
+  plans: [
+    {
+      name: "Solo",
+      price: "Free",
+      body: "One person, daily plan, [YOUR FREE PLAN LIMIT]",
+      cta: "Start on my own",
+      tone: "plain" as const,
+    },
+    {
+      name: "Team",
+      price: "[YOUR PRICE]",
+      priceSuffix: "per person, per month",
+      body: "Shared plans and summaries, blocked-task alerts",
+      cta: "Bring my team on",
+      tone: "ink" as const,
+    },
+  ],
+};
+
+export const faq = {
+  heading: "Before you start",
+  items: [
+    {
+      q: "Is Daylo only for tech teams?",
+      a: "No. It suits shops, agencies and any small team with deadlines.",
+    },
+    {
+      q: "Can I import my existing tasks?",
+      a: "Yes, you can paste a list or upload a spreadsheet.",
+    },
+    {
+      q: "Do I need a card to start?",
+      a: "No. The Solo plan is free.",
+    },
+  ],
+};
+
+export const finalCta = {
+  heading: "Tomorrow morning could start with a clear list.",
+  cta: "Build tomorrow's plan",
+} as const;
+
+export const footer = {
+  links: [
+    { label: "Privacy", href: "/privacy" },
+    { label: "Terms", href: "/terms" },
+    { label: "Contact", href: "mailto:hello@yourdomain.com" },
+  ],
+};
+
+export const signup = {
+  title: "Get early access",
+  description: "Early access. We'll email you when your first daily plan is ready to build.",
+  emailLabel: "Email",
+  consentLabel: "Email me when Daylo opens. No other marketing.",
+  submit: "Save my spot",
+  sending: "Saving…",
+  success: "You're on the list. Check your inbox.",
+  error: "Something went wrong. Try that again?",
+  invalidEmail: "Enter a valid email address.",
+  consentRequired: "Please tick the box to continue.",
+};
+
+export type SignupSource =
+  | "header"
+  | "hero"
+  | "how"
+  | "solo"
+  | "team"
+  | "final";

@@ -17,7 +17,10 @@ const inter = Inter({
   display: "swap",
 });
 
+const base = process.env.SITE_URL ?? "https://yourdomain.com";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(base),
   title: "Daylo \u2014 Know exactly what your team should do today",
   description:
     "Daylo turns every project, deadline and request into one clear daily plan, so nothing slips and nobody has to chase updates.",

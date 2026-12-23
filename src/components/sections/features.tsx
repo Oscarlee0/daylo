@@ -21,7 +21,7 @@ export function Features() {
               <h3 className="text-h3">{card.title}</h3>
               <p className="text-[15px] leading-relaxed">{card.body}</p>
               {"note" in card && card.note ? (
-                <p className="mt-auto pt-3 text-[12px] opacity-70">{card.note}</p>
+                <p className="mt-auto pt-3 text-[12px] text-current opacity-100">{card.note}</p>
               ) : null}
             </article>
           ))}

@@ -6,6 +6,8 @@ import { Header } from "@/components/sections/header";
 import { Hero } from "@/components/sections/hero";
 import { HowItWorks } from "@/components/sections/how-it-works";
 import { Pricing } from "@/components/sections/pricing";
+import { HeroMotion } from "@/components/motion/hero-motion";
+import { Reveal } from "@/components/motion/reveal";
 import { SignupProvider } from "@/components/signup/signup-provider";
 
 export default function Home() {
@@ -13,12 +15,22 @@ export default function Home() {
     <SignupProvider>
       <Header />
       <main id="main" className="flex-1">
-        <Hero />
-        <Features />
-        <HowItWorks />
-        <Pricing />
+        <HeroMotion>
+          <Hero />
+        </HeroMotion>
+        <Reveal className="contents" as="div">
+          <Features />
+        </Reveal>
+        <Reveal className="contents" as="div">
+          <HowItWorks />
+        </Reveal>
+        <Reveal className="contents" start="top 80%">
+          <Pricing />
+        </Reveal>
         <Faq />
-        <FinalCta />
+        <Reveal className="contents" start="top 80%">
+          <FinalCta />
+        </Reveal>
       </main>
       <Footer />
     </SignupProvider>

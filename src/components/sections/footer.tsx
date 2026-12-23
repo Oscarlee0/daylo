@@ -14,7 +14,7 @@ export function Footer() {
             <a
               key={link.label}
               href={link.href}
-              className="rounded-lg text-sm text-subtle transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+              className="inline-flex min-h-11 items-center rounded-lg text-sm text-subtle transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
             >
               {link.label}
             </a>

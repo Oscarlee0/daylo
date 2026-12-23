@@ -4,9 +4,9 @@ import { MobileNav } from "./mobile-nav";
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-border bg-background">
       <div className="container-page flex h-16 max-w-[1160px] items-center justify-between gap-4">
-        <a href="#top" className="flex items-center gap-2.5 rounded-xl" aria-label={`${site.name} home`}>
+        <a href="#top" className="inline-flex min-h-11 items-center gap-2.5 rounded-xl" aria-label={`${site.name} home`}>
           <Logo />
           <span className="font-heading text-lg font-extrabold tracking-tight">{site.name}</span>
         </a>

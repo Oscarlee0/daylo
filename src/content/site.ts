@@ -86,13 +86,13 @@ export const pricing = {
     {
       name: "Solo",
       price: "Free",
-      body: "One person, daily plan, [YOUR FREE PLAN LIMIT]",
+      body: "One person, daily plan, up to 3 projects",
       cta: "Start on my own",
       tone: "plain" as const,
     },
     {
       name: "Team",
-      price: "[YOUR PRICE]",
+      price: "$8",
       priceSuffix: "per person, per month",
       body: "Shared plans and summaries, blocked-task alerts",
       cta: "Bring my team on",

@@ -34,6 +34,11 @@ export function Reveal({
       const root = ref.current;
       if (!root) return;
 
+      // The wrapper is often display:contents, which generates no box, so its
+      // bounding rect is 0,0,0,0 and ScrollTrigger would fire every trigger at
+      // page load. Measure the real section instead.
+      const triggerEl = root.firstElementChild ?? root;
+
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.from(Array.from(root.children), {
@@ -42,7 +47,7 @@ export function Reveal({
           duration: 0.6,
           stagger,
           ease: "power2.out",
-          scrollTrigger: { trigger: root, start, once: true },
+          scrollTrigger: { trigger: triggerEl, start, once: true },
         });
       });
 

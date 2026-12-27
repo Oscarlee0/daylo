@@ -42,7 +42,6 @@ next-env.d.ts
 
 # Claude Code / agent tooling
 /.claude/worktrees
-/convex/_generated
 
 # misc
 skills-lock.json

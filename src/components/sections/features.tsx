@@ -12,11 +12,14 @@ export function Features() {
     <section id="features" className="section-y">
       <div className="container-page max-w-[1160px]">
         <h2 className="text-h2 max-w-[620px] text-ink">{features.heading}</h2>
-        <div className="mt-12 grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-4">
+        {/* Two columns at desktop keeps the five cards in a 3+2 arrangement that
+        reads as a block. auto-fit leaves the last row with one narrow card
+        stranded under the first column. */}
+    <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {features.cards.map((card) => (
             <article
               key={card.title}
-              className={`flex flex-col gap-3 rounded-[20px] p-7 ${tones[card.tone]}`}
+              className={`flex flex-col gap-3 rounded-[20px] p-8 ${tones[card.tone]}`}
             >
               <h3 className="text-h3">{card.title}</h3>
               <p className="text-[15px] leading-relaxed">{card.body}</p>

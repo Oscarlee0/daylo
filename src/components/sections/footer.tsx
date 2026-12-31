@@ -9,12 +9,14 @@ export function Footer() {
           <Logo className="h-6 w-6" />
           <span className="font-heading text-base font-extrabold tracking-tight">{site.name}</span>
         </div>
-        <nav aria-label="Footer" className="flex flex-wrap items-center gap-6">
+        {/* px-3 keeps the narrowest label ("Terms") at or above the 44px wide
+        touch-target minimum on phones. */}
+    <nav aria-label="Footer" className="flex flex-wrap items-center gap-6">
           {footer.links.map((link) => (
             <a
               key={link.label}
               href={link.href}
-              className="inline-flex min-h-11 items-center rounded-lg text-sm text-subtle transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+              className="inline-flex min-h-11 items-center justify-center rounded-lg px-3 text-sm text-subtle transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
             >
               {link.label}
             </a>

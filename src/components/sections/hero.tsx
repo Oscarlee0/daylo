@@ -4,6 +4,8 @@ import { ProductPreview } from "./product-preview";
 export function Hero() {
   return (
     <section id="top" className="bg-mint">
+      {/* No bottom padding here on purpose: ProductPreview is a card with
+          rounded-t and border-b-0 that bleeds into the next band. */}
       <div className="container-page max-w-[1160px] pt-14 md:pt-24">
         <div className="mx-auto max-w-[820px] text-center" data-hero-stagger>
           <h1 className="text-h1 text-ink">

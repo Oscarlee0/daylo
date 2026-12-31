@@ -1,33 +1,32 @@
-import { header, nav, site } from "@/content/site";
+import { header, site } from "@/content/site";
 import { Logo } from "./logo";
 import { MobileNav } from "./mobile-nav";
+import { IslandNavLinks } from "./island-nav-links";
 
 export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background">
       <div className="container-page flex h-16 max-w-[1160px] items-center justify-between gap-4">
-        <a href="#top" className="inline-flex min-h-11 items-center gap-2.5 rounded-xl" aria-label={`${site.name} home`}>
+        <a
+          href="#top"
+          className="inline-flex min-h-11 items-center gap-2.5 rounded-xl"
+          aria-label={`${site.name} home`}
+        >
           <Logo />
           <span className="font-heading text-lg font-extrabold tracking-tight">{site.name}</span>
         </a>
 
-        <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
-          {nav.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="rounded-lg text-sm font-medium text-subtle transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
+        {/* The island replaces the flat link row from md up; phones keep the
+            sheet menu. */}
+        <div className="hidden md:block">
+          <IslandNavLinks />
+        </div>
 
         <div className="flex items-center gap-2">
           <a
             href="#signup"
             data-signup-trigger="header"
-            className="hidden h-11 items-center rounded-xl bg-ink px-5 text-sm font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:inline-flex"
+            className="hidden h-11 items-center rounded-full bg-ink px-5 text-sm font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:inline-flex"
           >
             {header.cta}
           </a>

@@ -10,7 +10,7 @@ export function FinalCta() {
         <a
           href="#signup"
           data-signup-trigger="final"
-          className="inline-flex h-13 items-center justify-center rounded-xl bg-white px-7 text-sm font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          className="inline-flex h-14 items-center justify-center rounded-xl bg-white px-8 text-base font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
         >
           {finalCta.cta}
         </a>

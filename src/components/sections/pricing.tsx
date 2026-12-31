@@ -28,13 +28,15 @@ export function Pricing() {
                     </span>
                   ) : null}
                 </p>
-                <p className={`mt-4 text-[15px] leading-relaxed ${ink ? "text-white/70" : "text-subtle"}`}>
+                {/* mt-auto pushes the button to the card floor, so the two CTAs
+                    line up even when one body wraps to an extra line. */}
+                <p className={`mb-8 mt-4 text-[15px] leading-relaxed ${ink ? "text-white/70" : "text-subtle"}`}>
                   {plan.body}
                 </p>
                 <a
                   href="#signup"
                   data-signup-trigger={sources[plan.name as keyof typeof sources] ?? "final"}
-                  className={`mt-8 inline-flex h-12 items-center justify-center rounded-xl px-6 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 ${
+                  className={`mt-auto inline-flex h-12 items-center justify-center rounded-xl px-6 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 ${
                     ink
                       ? "bg-white text-ink focus-visible:outline-white"
                       : "bg-primary text-primary-foreground focus-visible:outline-ring"

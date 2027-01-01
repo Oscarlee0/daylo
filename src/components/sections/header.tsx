@@ -4,8 +4,10 @@ import { MobileNav } from "./mobile-nav";
 import { IslandNavLinks } from "./island-nav-links";
 
 export function Header() {
+  // No fill and no rule of its own: the bar sits over the hero and lets it show
+  // through. The island and CTA keep their own surfaces.
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background">
+    <header className="sticky top-0 z-40">
       <div className="container-page flex h-16 max-w-[1160px] items-center justify-between gap-4">
         <a
           href="#top"

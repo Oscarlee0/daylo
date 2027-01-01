@@ -24,6 +24,8 @@ export const hero = {
   heading: "Know exactly what your team should do",
   headingAccent: "today",
   body: "Daylo turns every project, deadline and request into one clear daily plan, so nothing slips and nobody has to chase updates.",
+  /** Small pill above the heading. Empty string hides it. */
+  badge: "Early access — free for solo",
   primaryCta: "Plan my first day free",
   secondaryCta: "See how it works",
   secondaryHref: "#how",
@@ -41,6 +43,21 @@ export const preview = {
     { label: "Reply to supplier about stock", state: "pending" as const, meta: "4 pm" },
     { label: "Prepare Friday's team update", state: "pending" as const, meta: "Tomorrow" },
   ],
+  /** Small cards that float in front of the stage in the hero. Both are drawn
+   * from copy already on the page: the blocked-task feature and the evening
+   * summary. */
+  floaters: {
+    blocked: {
+      label: "Blocked",
+      title: "Checkout copy",
+      body: "Waiting on Dana to unblock.",
+    },
+    summary: {
+      label: "Tonight's summary",
+      title: "3 done, 1 due",
+      body: "Sent to the team, no meeting needed.",
+    },
+  },
 };
 
 export const features = {

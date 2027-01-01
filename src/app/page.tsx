@@ -6,7 +6,6 @@ import { Header } from "@/components/sections/header";
 import { Hero } from "@/components/sections/hero";
 import { HowItWorks } from "@/components/sections/how-it-works";
 import { Pricing } from "@/components/sections/pricing";
-import { HeroMotion } from "@/components/motion/hero-motion";
 import { Reveal } from "@/components/motion/reveal";
 import { SignupProvider } from "@/components/signup/signup-provider";
 
@@ -15,9 +14,7 @@ export default function Home() {
     <SignupProvider>
       <Header />
       <main id="main" className="flex-1">
-        <HeroMotion>
-          <Hero />
-        </HeroMotion>
+        <Hero />
         <Reveal className="contents" as="div">
           <Features />
         </Reveal>

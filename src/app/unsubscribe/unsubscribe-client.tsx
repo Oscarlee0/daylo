@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { convex } from "@/lib/convex";
+import { getConvex } from "@/lib/convex";
 
 /**
  * Requires an explicit button click. A GET request must never unsubscribe,
@@ -14,6 +14,7 @@ export function UnsubscribeClient({ token }: { token: string }) {
   async function handleUnsubscribe() {
     setState("sending");
     try {
+      const convex = await getConvex();
       if (!convex) throw new Error("no backend");
       const { unsubscribe } = await import("@/convex/unsubscribe");
       await convex.mutation(unsubscribe, { token });

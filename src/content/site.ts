@@ -78,47 +78,27 @@ export const preview = {
 
 export const features = {
   heading: "Less managing the list. More finishing it.",
-  /** The hover-effect grid. Each card pairs Daylo copy with an icon. */
   cards: [
     {
       title: "A plan that builds itself",
       body: "Daylo orders tasks by deadline and priority. You adjust it in a drag.",
-      icon: "list-check" as const,
+      tone: "ink" as const,
     },
     {
       title: "See who is stuck",
       body: "Blocked work is flagged early, with the person who can unblock it.",
-      icon: "alert" as const,
+      tone: "mint" as const,
     },
     {
       title: "Updates without meetings",
       body: "A short summary of done, due and delayed arrives each evening.",
-      icon: "message" as const,
+      tone: "cream" as const,
     },
     {
       title: "Works with your tools",
       body: "Bring in tasks from email, chat and calendar.",
-      icon: "route" as const,
-    },
-    {
-      title: "One owner per task",
-      body: "Every task has a single clear owner, so nothing is everyone's job.",
-      icon: "users" as const,
-    },
-    {
-      title: "Due dates that stick",
-      body: "Deadlines surface early, with a nudge before they slip.",
-      icon: "clock" as const,
-    },
-    {
-      title: "Free for solo",
-      body: "Start on your own at no cost. Upgrade only when your team grows.",
-      icon: "sparkles" as const,
-    },
-    {
-      title: "Set up in minutes",
-      body: "Type a list, paste it in or import it. Your first plan is ready today.",
-      icon: "settings" as const,
+      note: "Slack, Gmail, Google Calendar, Notion and Linear.",
+      tone: "bordered" as const,
     },
   ],
 };

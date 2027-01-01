@@ -1,5 +1,5 @@
 import { Faq } from "@/components/sections/faq";
-import { FeaturesSectionWithHoverEffects } from "@/components/ui/feature-section-with-hover-effects";
+import { Features } from "@/components/sections/features";
 import { FinalCta } from "@/components/sections/final-cta";
 import { Footer } from "@/components/sections/footer";
 import { Header } from "@/components/sections/header";
@@ -15,9 +15,9 @@ export default function Home() {
       <Header />
       <main id="main" className="flex-1">
         <Hero />
-        {/* Not wrapped in Reveal: the section animates its own cards with
-            framer-motion, and a second GSAP pass would fire on top of it. */}
-        <FeaturesSectionWithHoverEffects />
+        <Reveal className="contents" as="div">
+          <Features />
+        </Reveal>
         <Reveal className="contents" as="div">
           <HowItWorks />
         </Reveal>

@@ -16,13 +16,10 @@ export function Header() {
   const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 8));
 
-  // One shared pill holds logo, links and CTA. Each sits in its own glass
-  // container with gaps between them, so they read as "same container, not
-  // touching".
+  // One shared pill holds logo, links and CTA. The pieces sit flat inside it —
+  // no circle or border of their own — separated only by gaps.
   const shell =
-    "flex items-center gap-3 rounded-full border border-border bg-background/80 p-1.5 shadow-[0_8px_30px_rgba(20,32,28,0.06)] backdrop-blur-2xl md:gap-4";
-  const piece =
-    "flex items-center rounded-full border border-border bg-background/80 backdrop-blur-2xl";
+    "flex items-center gap-4 rounded-full border border-border bg-background/80 p-1.5 shadow-[0_8px_30px_rgba(20,32,28,0.06)] backdrop-blur-2xl";
 
   return (
     <header className="sticky top-0 z-40">
@@ -37,11 +34,11 @@ export function Header() {
           <div className={shell}>
             <a
               href="#top"
-              className={`${piece} px-3.5`}
+              className="inline-flex min-h-11 items-center gap-2.5 rounded-xl px-3"
               aria-label={`${site.name} home`}
             >
               <Logo />
-              <span className="ml-2.5 font-heading text-lg font-extrabold tracking-tight">
+              <span className="font-heading text-lg font-extrabold tracking-tight">
                 {site.name}
               </span>
             </a>
@@ -51,11 +48,9 @@ export function Header() {
             <a
               href="#signup"
               data-signup-trigger="header"
-              className={`${piece} px-1`}
+              className="inline-flex min-h-11 items-center rounded-full bg-ink px-5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
             >
-              <span className="inline-flex h-11 items-center rounded-full bg-ink px-5 text-sm font-semibold text-white transition-opacity hover:opacity-90">
-                {header.cta}
-              </span>
+              {header.cta}
             </a>
           </div>
         </motion.div>

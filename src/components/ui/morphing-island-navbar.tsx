@@ -19,6 +19,10 @@ type Props = {
  * Floating pill nav. A single sliding pill tracks the hovered or focused item.
  * The page's sections all live on one screen and every link has one clear
  * destination, so there is no dropdown here — each item is a plain anchor.
+ *
+ * The nav itself carries no surface: in the header it sits inside the shared
+ * logo/links/CTA pill, which provides the glass. The sliding mint pill still
+ * tracks the active item.
  */
 export function MorphingIslandNavbar({ navItems, className }: Props) {
   const [activeId, setActiveId] = React.useState<string | null>(null);
@@ -28,10 +32,7 @@ export function MorphingIslandNavbar({ navItems, className }: Props) {
       className={cn("relative flex items-center justify-center", className)}
       onMouseLeave={() => setActiveId(null)}
     >
-      <nav
-        aria-label="Main"
-        className="relative flex items-center gap-1 rounded-full border border-border bg-background/80 p-1.5 shadow-[0_8px_30px_rgba(20,32,28,0.04)] backdrop-blur-2xl"
-      >
+      <nav aria-label="Main" className="relative flex items-center gap-1 p-1.5">
         {navItems.map((item) => {
           const isActive = activeId === item.id;
 

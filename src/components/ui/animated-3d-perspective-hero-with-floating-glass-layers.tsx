@@ -173,7 +173,10 @@ export function AnimatedPerspectiveHero({
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
       className={cn(
-        "relative isolate w-full overflow-hidden bg-mint text-foreground",
+        // Pulled up under the transparent sticky header so the band at the top
+        // is the hero, not the empty white body. The extra top padding keeps the
+        // content clear of the floating bar.
+        "-mt-16 pt-16 relative isolate w-full overflow-hidden bg-mint text-foreground",
         className,
       )}
     >

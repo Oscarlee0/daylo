@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { contactEmail } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Privacy — Daylo",
@@ -26,8 +27,18 @@ export default function PrivacyPage() {
         </p>
         <p>
           <strong className="text-foreground">Deleting your data.</strong> Every email we send
-          has an unsubscribe link, and the unsubscribe page removes you on one click. To have
-          the record deleted entirely, email hello@yourdomain.com.
+          has an unsubscribe link, and the unsubscribe page removes you on one click.{" "}
+          {contactEmail ? (
+            <>
+              To have the record deleted entirely, email{" "}
+              <a className="text-foreground underline" href={`mailto:${contactEmail}`}>
+                {contactEmail}
+              </a>
+              .
+            </>
+          ) : (
+            "To have the record deleted entirely, reply to any email we send you."
+          )}
         </p>
         <p className="rounded-xl border border-border bg-muted p-4 text-[13px]">
           This is a working draft. Have it reviewed for the countries you serve before launch.

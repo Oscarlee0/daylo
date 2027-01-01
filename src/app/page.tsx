@@ -15,9 +15,9 @@ export default function Home() {
       <Header />
       <main id="main" className="flex-1">
         <Hero />
-        <Reveal className="contents" as="div">
-          <FeaturesSectionWithHoverEffects />
-        </Reveal>
+        {/* Not wrapped in Reveal: the section animates its own cards with
+            framer-motion, and a second GSAP pass would fire on top of it. */}
+        <FeaturesSectionWithHoverEffects />
         <Reveal className="contents" as="div">
           <HowItWorks />
         </Reveal>

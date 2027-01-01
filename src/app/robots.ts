@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "@/content/site";
 
-const base = process.env.SITE_URL ?? "https://yourdomain.com";
+const base = siteUrl;
 
 export default function robots(): MetadataRoute.Robots {
   return {

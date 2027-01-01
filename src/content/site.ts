@@ -4,10 +4,26 @@
  * before launch (see the checklist in daylo-build-spec.md §12).
  */
 
-export const site = {
-  name: "Daylo",
-  url: "https://yourdomain.com",
-} as const;
+/**
+ * The address this deployment is live at. Vercel sets these on every build, so
+ * the real URL is picked up automatically; the fallback only applies locally.
+ */
+export const siteUrl =
+  process.env.SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "http://localhost:3000");
+
+export const site = { name: "Daylo" } as const;
+
+/**
+ * Where people can reach you. Replace once you have a real mailbox;
+ * until then, point them at the signup form.
+ */
+export const contactEmail = "";
+
 
 export const nav = [
   { label: "Features", href: "#features" },
@@ -165,7 +181,7 @@ export const footer = {
   links: [
     { label: "Privacy", href: "/privacy" },
     { label: "Terms", href: "/terms" },
-    { label: "Contact", href: "mailto:hello@yourdomain.com" },
+    ...(contactEmail ? [{ label: "Contact", href: `mailto:${contactEmail}` }] : []),
   ],
 };
 

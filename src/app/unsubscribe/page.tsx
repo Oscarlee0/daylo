@@ -21,8 +21,8 @@ async function Inner({ searchParams }: { searchParams: Promise<{ token?: string 
         <UnsubscribeClient token={token} />
       ) : (
         <p className="text-[15px] leading-relaxed text-subtle">
-          This page needs the link from one of our emails. If you lost it, email
-          hello@yourdomain.com and we&apos;ll remove you.
+          This page needs the link from one of our emails. If you lost it,
+          reply to any email we sent you and we&apos;ll remove you.
         </p>
       )}
     </>

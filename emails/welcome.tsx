@@ -11,8 +11,10 @@ import {
 } from "react-email";
 
 export default function Welcome({
+  siteUrl,
   unsubscribeUrl,
 }: {
+  siteUrl: string;
   unsubscribeUrl: string;
 }) {
   return (
@@ -35,7 +37,7 @@ export default function Welcome({
             your first daily plan is ready to build.
           </Text>
           <Button
-            href="https://yourdomain.com/#how"
+            href={`${siteUrl}/#how`}
             style={{
               backgroundColor: "#0f6b4f",
               color: "#ffffff",

@@ -46,7 +46,7 @@ export function UnsubscribeClient({ token }: { token: string }) {
       </Button>
       {state === "error" ? (
         <p role="alert" className="text-sm font-medium text-destructive">
-          That link didn&apos;t work. Try requesting removal from hello@yourdomain.com.
+          That link didn&apos;t work. Reply to any email we sent you and we&apos;ll remove you.
         </p>
       ) : null}
     </div>

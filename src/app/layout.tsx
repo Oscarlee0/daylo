@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Manrope } from "next/font/google";
 import { AppConvexProvider } from "@/components/providers/convex-provider";
+import { siteUrl } from "@/content/site";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -17,7 +18,7 @@ const inter = Inter({
   display: "swap",
 });
 
-const base = process.env.SITE_URL ?? "https://yourdomain.com";
+const base = siteUrl;
 
 export const metadata: Metadata = {
   metadataBase: new URL(base),
